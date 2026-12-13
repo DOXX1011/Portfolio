@@ -399,9 +399,9 @@
     background:currentColor; box-shadow:0 0 8px #eee0bd66; transform-origin:left; transform:scaleX(0);
   }
   @media(prefers-reduced-motion:no-preference) {
-    html[data-crt-boot] .crt-boot { display:grid; animation:crt-dismiss 1.05s both; }
-    html[data-crt-boot] .boot-path { animation:crt-type .75s steps(var(--path-length),end) both; }
-    html[data-crt-boot] .boot-track::before { animation:crt-progress .9s ease-out both; }
+    html[data-crt-boot] .crt-boot { display:grid; animation:crt-dismiss 3s both; }
+    html[data-crt-boot] .boot-path { animation:crt-type 2.25s steps(var(--path-length),end) both; }
+    html[data-crt-boot] .boot-track::before { animation:crt-progress 2.55s ease-out both; }
     html[data-crt-boot] :is(.name-letter,.hero-role,.hero-copy .lead) { animation-play-state:paused; }
     .hero-role { animation:crt-appear .3s ease-out both; }
     .hero-copy .lead { animation:crt-appear .32s .8s ease-out both; }
