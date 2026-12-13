@@ -1,0 +1,35 @@
+<canvas class="hero-contours" aria-hidden="true"></canvas>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('.hero-contours');
+  const context = canvas?.getContext('2d');
+
+  if (canvas && context) {
+    const draw = () => {
+      const { width, height } = canvas.getBoundingClientRect();
+      if (!width || !height) return;
+
+      const scale = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      context.setTransform(scale, 0, 0, scale, 0, 0);
+      context.lineWidth = .8;
+      context.strokeStyle = '#90966e';
+
+      for (let line = 0; line < 34; line++) {
+        const depth = line / 33;
+        const y = height * (.68 + depth * .66);
+        context.globalAlpha = .42 + (1 - depth) * .58;
+        context.beginPath();
+        context.moveTo(0, y - .06 * height);
+        context.bezierCurveTo(width * .19, y - .12 * height, width * .25, y + .15 * height, width * .44, y);
+        context.bezierCurveTo(width * .61, y - .15 * height, width * (.59 + depth * .08), y - (.68 - depth * .22) * height, width * .77, y - (.48 - depth * .19) * height);
+        context.bezierCurveTo(width * .88, y - .34 * height, width * .91, y - .09 * height, width, y - .31 * height);
+        context.stroke();
+      }
+    };
+
+    new ResizeObserver(draw).observe(canvas);
+    draw();
+  }
+</script>

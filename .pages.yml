@@ -1,0 +1,367 @@
+media:
+  -
+    name: "images"
+    input: "public/media/images"
+    output: "/media/images"
+    extensions:
+      - "jpg"
+      - "jpeg"
+      - "png"
+      - "webp"
+      - "avif"
+    maxsize: "3MB"
+    rename: "safe"
+  -
+    name: "documents"
+    input: "public/media/documents"
+    output: "/media/documents"
+    extensions:
+      - "pdf"
+    maxsize: "6MB"
+    rename: "safe"
+content:
+  -
+    name: "profile"
+    label: "Profile"
+    type: "file"
+    path: "src/content/profile.json"
+    operations: false
+    fields:
+      -
+        name: "name"
+        type: "string"
+        required: true
+      -
+        name: "title"
+        type: "string"
+        required: true
+      -
+        name: "intro"
+        type: "text"
+        required: true
+      -
+        name: "biography"
+        type: "text"
+        required: true
+      -
+        name: "objective"
+        type: "text"
+        required: true
+      -
+        name: "email"
+        type: "string"
+        required: true
+      -
+        name: "github"
+        type: "string"
+        required: true
+      -
+        name: "linkedin"
+        type: "string"
+        required: true
+      -
+        name: "photo"
+        type: "image"
+      -
+        name: "resumeUK"
+        type: "file"
+        options:
+          media: "documents"
+      -
+        name: "resumeEstonia"
+        type: "file"
+        options:
+          media: "documents"
+      -
+        name: "hackathons"
+        label: "Hackathons & CTFs"
+        type: "string"
+        list: true
+      -
+        name: "activities"
+        type: "string"
+        list: true
+      -
+        name: "education"
+        type: "object"
+        list: true
+        fields:
+          -
+            name: "institution"
+            type: "string"
+            required: true
+          -
+            name: "qualification"
+            type: "string"
+            required: true
+          -
+            name: "dates"
+            type: "string"
+            required: true
+          -
+            name: "description"
+            type: "text"
+          -
+            name: "order"
+            type: "number"
+      -
+        name: "experience"
+        type: "object"
+        list: true
+        fields:
+          -
+            name: "employer"
+            type: "string"
+            required: true
+          -
+            name: "position"
+            type: "string"
+            required: true
+          -
+            name: "dates"
+            type: "string"
+            required: true
+          -
+            name: "description"
+            type: "text"
+          -
+            name: "order"
+            type: "number"
+      -
+        name: "skills"
+        type: "object"
+        list: true
+        fields:
+          -
+            name: "category"
+            type: "string"
+            required: true
+          -
+            name: "name"
+            type: "string"
+            required: true
+          -
+            name: "order"
+            type: "number"
+      -
+        name: "certifications"
+        type: "object"
+        list: true
+        fields:
+          -
+            name: "title"
+            type: "string"
+            required: true
+          -
+            name: "issuer"
+            type: "string"
+            required: true
+          -
+            name: "date"
+            type: "date"
+            required: true
+          -
+            name: "url"
+            type: "string"
+          -
+            name: "image"
+            type: "image"
+  -
+    name: "settings"
+    label: "Site settings"
+    type: "file"
+    path: "src/content/settings.json"
+    operations: false
+    fields:
+      -
+        name: "title"
+        type: "string"
+        required: true
+      -
+        name: "description"
+        type: "text"
+        required: true
+      -
+        name: "share"
+        type: "image"
+      -
+        name: "theme"
+        type: "select"
+        options:
+          values:
+            - "system"
+            - "light"
+            - "dark"
+      -
+        name: "footer"
+        type: "string"
+        required: true
+  -
+    name: "categories"
+    label: "Categories"
+    path: "src/content/category"
+    type: "collection"
+    format: "yaml-frontmatter"
+    filename: "{fields.slug}.md"
+    subfolders: false
+    fields:
+      -
+        name: "name"
+        type: "string"
+        required: true
+      -
+        name: "slug"
+        type: "string"
+        required: true
+      -
+        name: "description"
+        type: "text"
+      -
+        name: "order"
+        type: "number"
+  -
+    name: "projects"
+    label: "Projects"
+    path: "src/content/projects"
+    type: "collection"
+    format: "yaml-frontmatter"
+    filename: "{fields.slug}.md"
+    subfolders: false
+    fields:
+      -
+        name: "title"
+        type: "string"
+        required: true
+      -
+        name: "slug"
+        type: "string"
+        required: true
+      -
+        name: "cover"
+        type: "image"
+      -
+        name: "alt"
+        type: "string"
+      -
+        name: "published"
+        type: "boolean"
+        default: false
+      -
+        name: "externalUrl"
+        label: "Destination URL (HTTPS)"
+        required: true
+        type: "string"
+      -
+        name: "summary"
+        type: "text"
+        required: true
+      -
+        name: "category"
+        type: "string"
+      -
+        name: "status"
+        type: "string"
+      -
+        name: "dates"
+        type: "string"
+      -
+        name: "order"
+        type: "number"
+      -
+        name: "technologies"
+        type: "string"
+        list: true
+      -
+        name: "links"
+        type: "object"
+        list: true
+        fields:
+          -
+            name: "label"
+            type: "string"
+            required: true
+          -
+            name: "url"
+            type: "string"
+            required: true
+
+  -
+    name: "articles"
+    label: "Journal cards"
+    path: "src/content/articles"
+    type: "collection"
+    format: "yaml-frontmatter"
+    filename: "{fields.slug}.md"
+    subfolders: false
+    fields:
+      -
+        name: "title"
+        type: "string"
+        required: true
+      -
+        name: "slug"
+        type: "string"
+        required: true
+      -
+        name: "cover"
+        type: "image"
+      -
+        name: "alt"
+        type: "string"
+      -
+        name: "upcoming"
+        label: "In progress"
+        type: "boolean"
+        default: false
+      -
+        name: "seriesOrder"
+        label: "Series order"
+        type: "number"
+      -
+        name: "thumbnailTile"
+        label: "Contact sheet tile (optional)"
+        type: "number"
+      -
+        name: "published"
+        type: "boolean"
+        default: false
+      -
+        name: "description"
+        type: "text"
+        required: true
+      -
+        name: "thumbnail"
+        type: "image"
+      -
+        name: "category"
+        type: "reference"
+        options:
+          collection: "categories"
+          value: "{fields.slug}"
+          label: "{fields.name}"
+      -
+        name: "project"
+        type: "reference"
+        options:
+          collection: "projects"
+          value: "{fields.slug}"
+          label: "{fields.title}"
+      -
+        name: "tags"
+        type: "string"
+        list: true
+      -
+        name: "date"
+        type: "date"
+        default: ""
+      -
+        name: "updated"
+        type: "date"
+      -
+        name: "externalUrl"
+        label: "Destination URL (HTTPS)"
+        type: "string"
+      -
+        name: "seo"
+        type: "text"
+

@@ -1,0 +1,7 @@
+---
+import { url } from '../lib/content';
+const { image, alt, kind = 'project' } = Astro.props;
+---
+<div class:list={['cover',kind]}>
+  {image ? <img src={url(image)} alt={alt || ''} loading="lazy" decoding="async" /> : <div class="art" aria-hidden="true"><i></i><i></i><i></i></div>}
+</div>

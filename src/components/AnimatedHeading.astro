@@ -1,0 +1,10 @@
+---
+interface Props { firstLine:string; secondLine?:string }
+const {firstLine,secondLine} = Astro.props;
+const firstLetters = Array.from(firstLine);
+const secondLetters = Array.from(secondLine ?? '');
+const label = secondLine ? firstLine + ' ' + secondLine : firstLine;
+---
+<h1 aria-label={label}>
+  {firstLetters.map((letter,index) => <span class="name-letter" style={'--letter-index:'+index} aria-hidden="true">{letter}</span>)}{secondLetters.length > 0 && <><br />{secondLetters.map((letter,index) => <span class="name-letter" style={'--letter-index:'+(index + firstLetters.length)} aria-hidden="true">{letter}</span>)}</>}<span class="period name-letter" style={'--letter-index:'+(firstLetters.length + secondLetters.length)} aria-hidden="true">.</span>
+</h1>

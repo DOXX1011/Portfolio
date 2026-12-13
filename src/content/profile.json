@@ -1,0 +1,46 @@
+{
+  "name": "Artjom Rodionov",
+  "title": "Cybersecurity graduate",
+  "intro": "Focused on security operations, threat detection, security monitoring, and incident response.",
+  "biography": "I studied cyber security at Robert Gordon University. My interests are in blue-team work, especially how analysts use logs to investigate activity. My projects include a simulated enterprise SOC environment and a final-year prototype for external attack surface management.",
+  "objective": "Seeking entry-level SOC Analyst and Junior Security Analyst opportunities.",
+  "email": "artjom.rodionov@gmail.com",
+  "github": "https://github.com/DOXX1011",
+  "linkedin": "https://linkedin.com/in/artjom-rodionov-95a84132b/",
+  "activities": [],
+  "education": [
+    {
+      "institution": "Robert Gordon University, Aberdeen",
+      "qualification": "BSc (Hons) Cyber Security",
+      "dates": "2022–2026",
+      "description": "Security Operations & Incident Management · Digital Forensics and Analysis · Software Security & Malware Analysis · Information Risk & Security Management",
+      "order": 1
+    },
+    {
+      "institution": "North East Scotland College",
+      "qualification": "Diploma in Computer Science",
+      "dates": "2021–2022",
+      "order": 2
+    }
+  ],
+  "experience": [],
+  "certifications": [],
+  "skills": [
+    {
+      "category": "Security Operations",
+      "name": "Splunk, log analysis, security monitoring",
+      "order": 1
+    },
+    {
+      "category": "Infrastructure and Network Security",
+      "name": "Active Directory, Windows, Ubuntu, Sysmon, pfSense, VMware",
+      "order": 2
+    },
+    {
+      "category": "Security Tooling and Development",
+      "name": "Python, FastAPI, React, PostgreSQL",
+      "order": 3
+    }
+  ],
+  "photo": "/media/images/artjom-rodionov.jpg"
+}

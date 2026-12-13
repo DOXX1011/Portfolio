@@ -1,0 +1,28 @@
+---
+import type {CollectionEntry} from 'astro:content';
+import Cover from './Cover.astro';
+import {articleDate, categories, url} from '../lib/content';
+interface Props { entries:CollectionEntry<'articles'>[] }
+const labels = new Map((await categories()).map(c=>[c.slug,c.name]));
+---
+<ul class="article-list" role="list">
+{Astro.props.entries.map(({data})=>{
+  const Card = data.externalUrl ? 'a' : 'div';
+  const tile = data.thumbnailTile;
+  return <li data-entry data-category={data.category} data-search={[data.title,data.description,...data.tags].join(' ').toLowerCase()}>
+    <Card class="journal-card" href={data.externalUrl || undefined}>
+      {data.thumbnail && tile !== undefined
+        ? <div class="journal-cover-tile" aria-hidden="true" style={`background-image:url(${url(data.thumbnail)});--tile-column:${tile % 4};--tile-row:${Math.floor(tile/4)}`}></div>
+        : <Cover image={data.thumbnail} alt={data.alt} kind="thumbnail" />}
+      <div>
+        <p class="eyebrow">{labels.get(data.category)}{data.date && <> · <time datetime={data.date}>{articleDate(data.date)}</time></>}</p>
+        <h2>{data.title}</h2>
+        <p>{data.description}</p>
+      </div>
+      <span class="article-source">{data.externalUrl
+        ? (/(^|\.)linkedin\.com$/.test(new URL(data.externalUrl).hostname) ? 'LinkedIn ↗' : 'GitHub ↗')
+        : 'In progress'}</span>
+    </Card>
+  </li>;
+})}
+</ul>

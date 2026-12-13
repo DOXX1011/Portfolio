@@ -1,0 +1,49 @@
+---
+import Site from '../../layouts/Site.astro';
+import HeroContours from '../../components/HeroContours.astro';
+import AnimatedHeading from "../../components/AnimatedHeading.astro";
+import ArticleList from '../../components/ArticleList.astro';
+import {articles,categories} from '../../lib/content';
+const entries = await articles();
+---
+<Site section="Journal" title="Journal" description="Technical notes and publications on security operations and cybersecurity research.">
+<header class="section-head"><AnimatedHeading firstLine="Journal" /><p class="lead">Technical notes, investigations, and research.</p><HeroContours /></header>
+{entries.length ? <div id="journal">
+  <form class="filters" hidden>
+    <label>Search articles<input type="search" name="query" placeholder="Title, description, or tag"/></label>
+    <label>Category<select name="category"><option value="">All categories</option>{(await categories()).map(c=><option value={c.slug}>{c.name}</option>)}</select></label>
+    <button type="reset">Clear filters</button>
+  </form>
+  <p role="status" id="results"></p>
+  <ArticleList entries={entries}/>
+  <button id="more" type="button" hidden>Show more</button>
+</div> : <p class="catalog-empty">No articles published yet.</p>}
+</Site>
+<script>
+const form = document.querySelector<HTMLFormElement>('.filters');
+const items = Array.from(document.querySelectorAll<HTMLElement>('[data-entry]'));
+const status = document.querySelector('#results');
+const more = document.querySelector<HTMLButtonElement>('#more');
+const pageSize = 20;
+let limit = pageSize;
+function update() {
+  if (!form || !more || !status) return;
+  const fields = new FormData(form);
+  const query = String(fields.get('query') ?? '').trim().toLowerCase().split(/\s+/);
+  const category = fields.get('category');
+  const matches = items.filter(item => (!category || item.dataset.category === category) && query.every(word => item.dataset.search?.includes(word)));
+  const visible = new Set(matches.slice(0,limit));
+  items.forEach(item=>{ item.hidden = !visible.has(item); });
+  status.textContent = matches.length ? `Showing ${visible.size} of ${matches.length} articles` : 'No articles match your filters.';
+  more.hidden = matches.length <= limit;
+}
+const resetPage = () => { limit = pageSize; update(); };
+if (form) {
+  form.hidden = false;
+  form.addEventListener('submit',event=>event.preventDefault());
+  form.addEventListener('input',resetPage);
+  form.addEventListener('reset',()=>requestAnimationFrame(resetPage));
+  more?.addEventListener('click',()=>{ const previous = limit; limit += pageSize; update(); items.filter(item=>!item.hidden)[previous]?.querySelector('a')?.focus(); });
+  update();
+}
+</script>

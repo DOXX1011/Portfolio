@@ -1,0 +1,5 @@
+---
+import Site from '../layouts/Site.astro';
+import {url} from '../lib/content';
+---
+<Site title="Page not found" noindex><section class="section-head"><h1>Page not found<span class="period">.</span></h1><p class="lead">This page may have moved or been removed.</p><a class="primary" href={url()}>Back to Info</a></section></Site>

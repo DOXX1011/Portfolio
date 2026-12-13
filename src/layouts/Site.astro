@@ -1,0 +1,99 @@
+---
+import '../styles/site.css';
+import { getEntry } from 'astro:content';
+import { url } from '../lib/content';
+import SocialLinks from '../components/SocialLinks.astro';
+interface Props { section?: 'Info'|'Work'|'Journal'; title?:string; description?:string; image?:string|null; structured?:object; noindex?:boolean }
+const { section, title, description, image, structured, noindex } = Astro.props;
+const {data:site} = (await getEntry('settings','main'))!;
+const {data:profile} = (await getEntry('profile','main'))!;
+const resume = profile.resumeUK || profile.resumeEstonia;
+const bootPath = '/home/artjom/Desktop/DOXX1011';
+const tabs = ['Info','Work','Journal'];
+const fullTitle = title ? `${title} · ${site.title}` : `${site.title} · ${profile.title}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL(url(image || site.share || 'share.svg'), Astro.site);
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description || site.description} />
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description || site.description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:type" content={structured && '@type' in structured && structured['@type'] === 'Article' ? 'article' : 'website'} />
+<meta property="og:image" content={socialImage} />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+<link rel="alternate" type="application/rss+xml" title="Journal" href={url('rss.xml')} />
+<script is:inline>
+  const root = document.documentElement;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    try {
+      const key = 'portfolio-crt-boot';
+      if (!sessionStorage.getItem(key)) {
+        sessionStorage.setItem(key, 'seen');
+        root.dataset.crtBoot = '';
+        setTimeout(() => { delete root.dataset.crtBoot; }, 1050);
+      }
+    } catch {}
+  }
+</script>
+{structured && <script type="application/ld+json" set:html={JSON.stringify(structured).replace(/</g,'\\u003c')} />}
+</head>
+<body>
+<div class="crt-glass" aria-hidden="true"></div>
+<div class="crt-boot" aria-hidden="true">
+  <div class="boot-console" style={'--path-length:'+bootPath.length}>
+    <span class="boot-path">{bootPath}</span>
+    <span class="boot-track"></span>
+  </div>
+</div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header shell">
+<a class="brand" href={url()} aria-label={profile.name + " home"}><strong>~/DOXX1011</strong></a>
+<nav class="nav" aria-label="Main navigation" style={`--tab:${tabs.indexOf(section ?? '')}`}>
+{tabs.map(tab => <a href={url(tab === 'Info' ? '' : tab.toLowerCase()+'/')} aria-current={section === tab ? (Astro.url.pathname === url(tab === 'Info' ? '' : tab.toLowerCase()+'/') ? 'page' : 'location') : undefined}>{tab}</a>)}
+</nav>
+<div class="header-actions">
+<div class="header-links"><SocialLinks github={profile.github} linkedin={profile.linkedin} email={profile.email} /></div>
+{resume
+  ? <a class="resume-control" href={url(resume)} download>Download CV</a>
+  : <button class="resume-control" type="button" disabled title="Résumé PDF unavailable">Download CV</button>}
+</div>
+</header>
+<main id="main" tabindex="-1" class="shell"><slot /></main>
+<footer class="shell footer">
+  <div class="footer-credit">
+    <p><strong>© 2026 {site.footer}. All Rights Reserved.</strong></p>
+    <p>Made with love and Spiced Apple &amp; Camomile Tea (0% sugar).</p>
+  </div>
+  <SocialLinks github={profile.github} linkedin={profile.linkedin} email={profile.email} />
+</footer>
+<script>
+  const header = document.querySelector<HTMLElement>('.header');
+  if (header) {
+    let previousY = Math.max(0, window.scrollY);
+
+    const updateHeader = () => {
+      const currentY = Math.max(0, window.scrollY);
+      const floating = currentY >= header.offsetHeight;
+      header.toggleAttribute('data-floating', floating);
+      if (!floating) {
+        header.removeAttribute('data-scroll-hidden');
+      } else if (Math.abs(currentY - previousY) >= 1) {
+        header.toggleAttribute('data-scroll-hidden', currentY > previousY);
+      }
+      previousY = currentY;
+    };
+
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+  }
+</script>
+</body>
+</html>
