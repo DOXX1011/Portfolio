@@ -36,11 +36,10 @@ const socialImage = new URL(url(image || site.share || 'share.svg'), Astro.site)
   const referrer = document.referrer ? new URL(document.referrer) : null;
   const internalNavigation = referrer?.origin === location.origin
     && referrer.pathname.startsWith(base);
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches
-    && (navigation === 'reload' || (navigation !== 'back_forward' && !internalNavigation))) {
+  if (navigation === 'reload' || (navigation !== 'back_forward' && !internalNavigation)) {
     root.dataset.crtBoot = '';
     const dismiss = () => { delete root.dataset.crtBoot; };
-    setTimeout(dismiss, 3000);
+    document.addEventListener('DOMContentLoaded', () => { setTimeout(dismiss, 3000); }, { once: true });
     addEventListener('pagehide', dismiss, { once: true });
   }
 </script>

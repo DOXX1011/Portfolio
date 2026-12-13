@@ -387,6 +387,7 @@
     background:radial-gradient(ellipse at center,#1b1b13,#0d0e0a);
     color:#eee0bd; pointer-events:none; font-family:var(--mono);
   }
+  html[data-crt-boot] .crt-boot { display:grid; }
   .crt-boot .boot-console { width:min(calc(100% - 2rem),26rem); }
   .boot-path {
     display:block; width:0; overflow:hidden; white-space:nowrap; margin:0 auto .9rem 0;
@@ -399,7 +400,7 @@
     background:currentColor; box-shadow:0 0 8px #eee0bd66; transform-origin:left; transform:scaleX(0);
   }
   @media(prefers-reduced-motion:no-preference) {
-    html[data-crt-boot] .crt-boot { display:grid; animation:crt-dismiss 3s both; }
+    html[data-crt-boot] .crt-boot { animation:crt-dismiss 3s both; }
     html[data-crt-boot] .boot-path { animation:crt-type 2.25s steps(var(--path-length),end) both; }
     html[data-crt-boot] .boot-track::before { animation:crt-progress 2.55s ease-out both; }
     html[data-crt-boot] :is(.name-letter,.hero-role,.hero-copy .lead) { animation-play-state:paused; }
@@ -407,6 +408,8 @@
     .hero-copy .lead { animation:crt-appear .32s .8s ease-out both; }
   }
   @media(prefers-reduced-motion:reduce) {
+    .crt-boot .boot-path { width:auto; }
+    .crt-boot .boot-track::before { transform:scaleX(1); }
     .name-letter { animation:none!important; }
   }
   @keyframes crt-type { to { width:calc(var(--path-length) * 1ch); } }
