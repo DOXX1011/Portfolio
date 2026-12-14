@@ -38,7 +38,7 @@ export const collections = {
   profile: defineCollection({loader:singleton('profile'),schema:z.object({
     name:text,title:text,intro:text,biography:text,objective:text,email:z.email(),github:https,linkedin:https,photo:media,resumeUK:media,resumeEstonia:media,
     activities:z.array(text).default([]),
-    hackathons:z.array(text).default([]),
+    hackathons:z.array(z.union([text,z.object({title:text,date:text,detail:optional(text),result:optional(text),description:optional(text)})])).default([]),
     education:z.array(z.object({institution:text,qualification:text,dates:text,description:optional(text),order})).default([]),
     experience:z.array(z.object({employer:text,position:text,dates:text,description:optional(text),order})).default([]),
     skills:z.array(z.object({category:text,name:text,order})).default([]),

@@ -75,8 +75,26 @@ content:
       -
         name: "hackathons"
         label: "Hackathons & CTFs"
-        type: "string"
+        type: "object"
         list: true
+        fields:
+          -
+            name: "title"
+            type: "string"
+            required: true
+          -
+            name: "date"
+            type: "string"
+            required: true
+          -
+            name: "detail"
+            type: "string"
+          -
+            name: "result"
+            type: "string"
+          -
+            name: "description"
+            type: "string"
       -
         name: "activities"
         type: "string"

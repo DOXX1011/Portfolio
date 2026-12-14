@@ -84,6 +84,9 @@
   .split > div { max-width:66ch; }
   .entry + .entry { margin-top:1.55rem; }
   .entry p { margin-bottom:.3em; }
+  .entry-heading { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.25rem 1rem; margin-bottom:.35rem; }
+  .entry-heading h3 { margin:0; }
+  .entry-date { color:var(--muted); font: .85rem var(--mono, monospace); white-space:nowrap; }
   .muted { color:var(--muted); }
   .section-head { padding:clamp(2.4rem,7vw,6rem) 0 2.5rem; }
   .section-head > a:first-child { display:inline-block; margin-bottom:1.2rem; }

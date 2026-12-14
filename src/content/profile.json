@@ -2,8 +2,8 @@
   "name": "Artjom Rodionov",
   "title": "Cybersecurity graduate",
   "intro": "Focused on security operations, threat detection, security monitoring, and incident response.",
-  "biography": "I studied cyber security at Robert Gordon University. My interests are in blue-team work, especially how analysts use logs to investigate activity. My projects include a simulated enterprise SOC environment and a final-year prototype for external attack surface management.",
-  "objective": "Seeking entry-level SOC Analyst and Junior Security Analyst opportunities.",
+  "biography": "A dedicated BSc (Hons) Cyber Security graduate at Robert Gordon University, equipped with strong communication, problem-solving, and teamwork skills. I bring perseverance, critical thinking, and curiosity to every challenge, and I enjoy learning new things.",
+  "objective": "I am currently seeking a long-term role as an L1 SOC Analyst that allows me to apply my IT knowledge and skills while gaining valuable experience in the field.",
   "email": "artjom.rodionov@gmail.com",
   "github": "https://github.com/DOXX1011",
   "linkedin": "https://linkedin.com/in/artjom-rodionov-95a84132b/",
@@ -33,7 +33,7 @@
     {
       "title": "Practical Ethical Hacking",
       "issuer": "TCM Security",
-      "date": "March 2023"
+      "date": "Mar 2023"
     }
   ],
   "skills": [
@@ -55,8 +55,23 @@
   ],
   "photo": "/media/images/artjom-rodionov.jpg",
   "hackathons": [
-    "RGUHACK 2024 · February 2024 · Object Tracking System. Our team used Arduino, Python and a motion sensor to build a waterfall display. When the sensor detected an object, the display plotted a point whose position reflected how close the object was.",
-    "PWN2PLAY Silicon Siege · Online · November 2025 · 3rd place",
-    "Hack The Box: The Sheffield Siege · Online · May 2024 · 7th place"
+    {
+      "title": "RGUHACK 2024",
+      "date": "Feb 2024",
+      "detail": "Object Tracking System",
+      "description": "Our team built an object tracking system using Arduino, Python and a motion sensor. A waterfall display showed how close the detected object was."
+    },
+    {
+      "title": "PWN2PLAY Silicon Siege",
+      "date": "Nov 2025",
+      "detail": "Online",
+      "result": "3rd place"
+    },
+    {
+      "title": "Hack The Box: The Sheffield Siege",
+      "date": "May 2024",
+      "detail": "Online",
+      "result": "7th place"
+    }
   ]
 }
