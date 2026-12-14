@@ -42,6 +42,6 @@ export const collections = {
     education:z.array(z.object({institution:text,qualification:text,dates:text,description:optional(text),order})).default([]),
     experience:z.array(z.object({employer:text,position:text,dates:text,description:optional(text),order})).default([]),
     skills:z.array(z.object({category:text,name:text,order})).default([]),
-    certifications:z.array(z.object({title:text,issuer:text,date,url:optional(https),image:media})).default([]),
+    certifications:z.array(z.object({title:text,issuer:text,date:text,url:optional(https),image:media})).default([]),
   })}),
 };
