@@ -84,9 +84,8 @@ const contacts = [
           <strong>{label}</strong><span>{display}</span></a>
       </li>)}
     </ul>
-    {(p.resumeUK || p.resumeEstonia) && <div class="contact-resumes links">
-      {p.resumeUK && <a href={url(p.resumeUK)}>Resume (UK)</a>}
-      {p.resumeEstonia && <a href={url(p.resumeEstonia)}>Resume (Estonia)</a>}
+    {p.resumeUK && <div class="contact-resumes links">
+      <a href={url(p.resumeUK)}>Resume (UK)</a>
     </div>}
   </section>
 </div>
